@@ -20,6 +20,12 @@ const departments = [
   ["Band Administration", "Leadership information, general inquiries, records and Band Office services."],
 ];
 
+const informationGroups = [
+  { name: 'Education', copy: 'School dates, registration and family information.', posts: communityPosts.filter(post => post.category === 'Education') },
+  { name: 'Health', copy: 'Clinic notices and community wellness services.', posts: communityPosts.filter(post => post.category === 'Health') },
+  { name: 'Family & Community', copy: 'Programs, workshops and family activities.', posts: communityPosts.filter(post => ['Family', 'Community event'].includes(post.category)) },
+];
+
 export default function Home() {
   return (
     <main>
@@ -48,10 +54,10 @@ export default function Home() {
         </div>
 
         <aside className="latest-card">
-          <div className="card-label"><span className="pin-dot" /> Latest community notice</div>
-          <p>Priority placeholder · Date to be confirmed</p>
-          <h2>Important information would be pinned here for every member to see.</h2>
-          <small>Official details would be published only after approval from a Waterhen Lake administrator.</small>
+          <div className="card-label"><span className="pin-dot" /> Education · Latest notice</div>
+          <p>August 25, 2026 · Waweyekisik Education Centre</p>
+          <h2>School registration and the first day are Thursday, August 27.</h2>
+          <small>Families can meet teachers and visit the new classrooms at the pancake breakfast Friday from 8–11 a.m.</small>
           <a href="#notices">Read all notices <span>→</span></a>
         </aside>
 
@@ -71,14 +77,14 @@ export default function Home() {
 
       <section className="information-grid" id="notices">
         <div className="notice-feed">
-          <div className="panel-heading"><div><p className="eyebrow">Notices & deadlines</p><h2>Latest updates</h2></div><a href="#contact">View archive <Arrow /></a></div>
-          <p className="feed-note">Public Facebook Page posts shown through a demonstration Meta Page API connection. Manually captured for review; confirm details with the original publisher.</p>
-          {communityPosts.map((post, index) => <article className={index === 0 ? 'feed-item priority' : 'feed-item'} key={post.id}><div className="feed-media">{post.images.map((image, imageIndex) => <img src={image} alt={`${post.title}${post.images.length > 1 ? ` — page ${imageIndex + 1}` : ''}`} key={image}/>)}</div><div className="feed-copy"><div><span>{post.category}</span><small>{post.date}</small></div><h3>{post.title}</h3><p>{post.summary}</p><small className="feed-source">Posted by {post.source}</small></div></article>)}
+          <div className="panel-heading"><div><p className="eyebrow">Department information</p><h2>Current notices</h2></div><a href="#services">Service directory <Arrow /></a></div>
+          <p className="feed-note">New community information is automatically organized under the responsible service area, so members can find it without searching a separate updates page.</p>
+          {informationGroups.map(group => <section className="notice-category" key={group.name}><header><div><span>{group.posts.length} current</span><h3>{group.name}</h3></div><p>{group.copy}</p></header>{group.posts.map(post => <details className="categorized-notice" key={post.id}><summary><span><small>{post.date}</small><strong>{post.title}</strong></span><b>Open</b></summary><div className="categorized-notice-body"><div className="feed-media">{post.images.map((image, imageIndex) => <img src={image} alt={`${post.title}${post.images.length > 1 ? ` — page ${imageIndex + 1}` : ''}`} key={image}/>)}</div><div className="feed-copy"><p>{post.summary}</p><small className="feed-source">Source: {post.source} · Community information import</small></div></div></details>)}</section>)}
         </div>
 
         <aside className="right-rail">
           <section className="calendar-card"><div className="panel-heading compact"><div><p className="eyebrow">Community calendar</p><h2>Coming up</h2></div><span>AUG</span></div><div className="event"><strong>25</strong><p><b>Back-to-school haircuts</b><small>10 a.m.–4 p.m. · Prevention Resource Office</small></p></div><div className="event"><strong>26</strong><p><b>Clinic closed all day</b><small>Accreditation meeting</small></p></div><div className="event"><strong>27</strong><p><b>First day of school</b><small>Waweyekisik Education Centre</small></p></div><div className="event"><strong>28</strong><p><b>Pancake breakfast</b><small>8–11 a.m. · Education Centre</small></p></div><a href="#notices">Review all updates <Arrow /></a></section>
-          <section className="connected-card"><span className="connected-icon">f</span><div><p className="eyebrow">Connected updates</p><h3>Facebook posts, in one searchable feed.</h3><p>This demo assumes administrator authorization through a Meta app and Page API.</p><span className="integration-status connected"><i /> Connected · synced Aug. 25</span></div></section>
+          <section className="connected-card routing-card"><span className="route-icon">↳</span><div><p className="eyebrow">Automatic routing</p><h3>One source, organized across the whole site.</h3><p>Incoming information is classified by department, date and content type before it appears.</p><span className="integration-status connected"><i /> Import active · updated Aug. 25</span></div></section>
         </aside>
       </section>
 
@@ -102,7 +108,7 @@ export default function Home() {
 
       <section className="opportunities" id="opportunities">
         <div><p className="eyebrow">Community-owned growth</p><h2>Jobs, business and opportunity.</h2></div>
-        <div className="opportunity-links"><a href="#contact"><span>Careers</span><b>Current community jobs</b><Arrow /></a><a href="#contact"><span>Procurement</span><b>Contracts and tenders</b><Arrow /></a><a href="#contact"><span>Enterprise</span><b>Nation-owned businesses</b><Arrow /></a></div>
+        <div className="opportunity-links">{communityPosts.filter(post => post.category === 'Employment').map(post => <details className="portal-job" key={post.id}><summary><span>Employment · {post.date}</span><b>{post.title}</b><Arrow /></summary><p>{post.summary}</p><div>{post.images.map((image, imageIndex) => <img src={image} alt={`${post.title} — document ${imageIndex + 1}`} key={image}/>)}</div><small>Source: {post.source}</small></details>)}</div>
         <aside><small>Public information layer</small><strong>Powered by openband</strong><p>Public financial, community and economic information can support verified pages without repeatedly rebuilding the same data.</p><a href="https://openband.ca">Visit openband.ca <Arrow /></a></aside>
       </section>
 
