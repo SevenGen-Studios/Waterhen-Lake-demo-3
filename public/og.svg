@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Waterhen Lake First Nation</title>
+  <desc id="desc">Member Portal Concept 03 by SevenGen Studios</desc>
+  <rect width="1200" height="630" fill="#132c3d"/>
+  <path d="M0 470C174 423 316 518 486 472s312-56 440-2 196 42 274 7v153H0Z" fill="#dceaf0" opacity=".18"/>
+  <path d="M0 532c168-35 307 39 462 5s313-70 474-6 205 24 264 5v94H0Z" fill="#ad413b"/>
+  <g fill="none" stroke="#8fb2c2" opacity=".24">
+    <path d="M850 0v260M930 0v260M1010 0v260M1090 0v260M1170 0v260"/>
+    <path d="M820 50h380M820 110h380M820 170h380M820 230h380"/>
+    <rect x="830" y="78" width="290" height="58" rx="29"/>
+  </g>
+  <text x="72" y="220" fill="#f7f5ef" font-family="Georgia, serif" font-size="78" font-weight="700">Waterhen Lake</text>
+  <text x="72" y="310" fill="#f7f5ef" font-family="Georgia, serif" font-size="78" font-weight="700">First Nation</text>
+  <text x="76" y="374" fill="#d5a54d" font-family="Arial, sans-serif" font-size="26" font-weight="700">Member Portal Concept 03 · SevenGen Studios</text>
+</svg>

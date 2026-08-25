@@ -17,7 +17,7 @@ A member-first community portal concept created by SevenGen Studios. This indepe
 Requires Node.js 22.13 or newer.
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
