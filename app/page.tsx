@@ -1,3 +1,5 @@
+import { communityPosts } from './community-posts';
+
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
 const tasks = [
@@ -70,14 +72,13 @@ export default function Home() {
       <section className="information-grid" id="notices">
         <div className="notice-feed">
           <div className="panel-heading"><div><p className="eyebrow">Notices & deadlines</p><h2>Latest updates</h2></div><a href="#contact">View archive <Arrow /></a></div>
-          <article className="feed-item priority"><div><span>Priority</span><small>Date placeholder</small></div><h3>Featured community announcement placeholder</h3><p>Approved summaries, deadlines and contact information would appear here.</p><a href="#contact">Open notice →</a></article>
-          <article className="feed-item"><div><span>Programs</span><small>Date placeholder</small></div><h3>Program applications and upcoming registration dates</h3><a href="#contact">View information →</a></article>
-          <article className="feed-item"><div><span>Employment</span><small>Open listings</small></div><h3>Current jobs and procurement opportunities</h3><a href="#opportunities">View opportunities →</a></article>
+          <p className="feed-note">Public Facebook Page posts shown through a demonstration Meta Page API connection. Manually captured for review; confirm details with the original publisher.</p>
+          {communityPosts.map((post, index) => <article className={index === 0 ? 'feed-item priority' : 'feed-item'} key={post.id}><div className="feed-media">{post.images.map((image, imageIndex) => <img src={image} alt={`${post.title}${post.images.length > 1 ? ` — page ${imageIndex + 1}` : ''}`} key={image}/>)}</div><div className="feed-copy"><div><span>{post.category}</span><small>{post.date}</small></div><h3>{post.title}</h3><p>{post.summary}</p><small className="feed-source">Posted by {post.source}</small></div></article>)}
         </div>
 
         <aside className="right-rail">
-          <section className="calendar-card"><div className="panel-heading compact"><div><p className="eyebrow">Community calendar</p><h2>Coming up</h2></div><span>AUG</span></div><div className="event"><strong>—</strong><p><b>Community event placeholder</b><small>Time and location to be confirmed</small></p></div><div className="event"><strong>—</strong><p><b>Program deadline placeholder</b><small>Department details to be confirmed</small></p></div><a href="#contact">Open full calendar <Arrow /></a></section>
-          <section className="connected-card"><span className="connected-icon">f</span><div><p className="eyebrow">Connected updates</p><h3>Official Facebook posts, in one trusted feed.</h3><p>With administrator authorization, approved community posts could automatically appear here and remain searchable.</p><span className="integration-status"><i /> Connection demonstration</span></div></section>
+          <section className="calendar-card"><div className="panel-heading compact"><div><p className="eyebrow">Community calendar</p><h2>Coming up</h2></div><span>AUG</span></div><div className="event"><strong>25</strong><p><b>Back-to-school haircuts</b><small>10 a.m.–4 p.m. · Prevention Resource Office</small></p></div><div className="event"><strong>26</strong><p><b>Clinic closed all day</b><small>Accreditation meeting</small></p></div><div className="event"><strong>27</strong><p><b>First day of school</b><small>Waweyekisik Education Centre</small></p></div><div className="event"><strong>28</strong><p><b>Pancake breakfast</b><small>8–11 a.m. · Education Centre</small></p></div><a href="#notices">Review all updates <Arrow /></a></section>
+          <section className="connected-card"><span className="connected-icon">f</span><div><p className="eyebrow">Connected updates</p><h3>Facebook posts, in one searchable feed.</h3><p>This demo assumes administrator authorization through a Meta app and Page API.</p><span className="integration-status connected"><i /> Connected · synced Aug. 25</span></div></section>
         </aside>
       </section>
 
